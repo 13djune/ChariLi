@@ -45,6 +45,8 @@ export default function Contacto() {
       {/* Imagen en pantalla completa con blend mode */}
       {hoveredImage && (
         <img
+          loading="lazy"
+          decoding="async"
           src={hoveredImage}
           alt="hover"
           className="fixed inset-0 w-full h-full object-cover opacity-70 z-40 pointer-events-none transition-opacity duration-300"

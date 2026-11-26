@@ -80,29 +80,27 @@ export default function FancyButton({ label = 'Get GSAP', icon, onClick }) {
 
   return (
     <button
-    onClick={onClick}
-  ref={buttonRef}
-  className="relative inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold border-2 border-text hover:border-accent rounded-full overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95 transition-all duration-300 cursor-pointer"
->
-  <span
-    ref={flairRef}
-    className="absolute inset-0 pointer-events-none scale-0 origin-top-left will-change-transform"
-  >
-    <span className="absolute left-1/2 top-1/2 w-[170%] aspect-square bg-primary rounded-full transform -translate-x-1/2 -translate-y-1/2" />
-  </span>
+      type="button"
+      onClick={onClick}
+      ref={buttonRef}
+      className="relative inline-flex items-center justify-center gap-2.5 px-6 py-3 text-base font-semibold bg-background text-text border-2 border-text hover:border-text hover:text-black-500 dark:hover:text-text-inverse rounded-full overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95 transition-all duration-300 cursor-pointer leading-none whitespace-nowrap"
+    >
+      <span
+        ref={flairRef}
+        className="absolute inset-0 pointer-events-none scale-0 origin-top-left will-change-transform"
+      >
+        <span className="absolute left-1/2 top-1/2 w-[170%] aspect-square bg-primary rounded-full transform -translate-x-1/2 -translate-y-1/2" />
+      </span>
 
-  {/* icon con mezcla */}
-  {icon && (
-    <span className="relative z-10 text-white mix-blend-difference">
-      {icon}
-    </span>
-  )}
+      {icon && (
+        <span className="relative z-10 inline-flex items-center justify-center w-6 h-6 shrink-0 transition-colors duration-300">
+          {icon}
+        </span>
+      )}
 
-  {/* label con mezcla */}
-  <span className="relative z-10 text-white mix-blend-difference font-bodyBold">
-    {label}
-  </span>
-</button>
-
+      <span className="relative z-10 inline-flex items-center justify-center font-bodyBold leading-none transition-colors duration-300">
+        {label}
+      </span>
+    </button>
   );
 }

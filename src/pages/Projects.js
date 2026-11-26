@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import ProjectSlider from '../components/ProjectSlider';
 import { motion } from 'framer-motion';
+import RevealOnScroll from '../components/RevealOnScroll';
 
 import { ASSETS } from '../constants/assets';
 
@@ -48,20 +49,43 @@ const LightboxModal = ({ mediaList, initialIndex, onClose }) => {
 
   return createPortal(
     <div className="modal-backdrop-lightbox" onClick={onClose}>
-      <button className="nav-button nav-left" onClick={handlePrev}>←</button>
+      <button
+        type="button"
+        className="nav-button nav-left"
+        onClick={handlePrev}
+        aria-label="Anterior"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z"/></svg>
+      </button>
 
       <div className="modal-content-lightbox" onClick={(e) => e.stopPropagation()}>
         <img loading="lazy" decoding="async"
           src={currentImage.src}
           alt={`Imagen ${currentIndex + 1}`}
-          className="max-w-full max-h-[85vh] object-contain"
+          className="max-w-full max-h-[85vh] object-contain rounded-xl"
         />
         <div className='info-bar'>
             <p>{currentImage.title || `Imagen ${currentIndex + 1}`}</p>
         </div>
       </div>
 
-      <button className="nav-button nav-right" onClick={handleNext}>→</button>
+      <button
+        type="button"
+        className="nav-button nav-right"
+        onClick={handleNext}
+        aria-label="Siguiente"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"><path fill="currentColor" d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </button>
+
+      <button
+        type="button"
+        className="nav-button nav-close"
+        onClick={onClose}
+        aria-label="Cerrar"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"/></svg>
+      </button>
     </div>,
     document.body
   );
@@ -209,28 +233,39 @@ export default function Proyectos() {
   return (
     <>
         <div className="w-full h-[60dvh] md:h-[800px] relative">
-        <div className='flex flex-col items-center absolute top-[50%] left-[50%] w-full px-6 -translate-x-1/2 -translate-y-1/2'>
-        <h1 className='font-heading text-text text-5xl mb-6'>Proyectos</h1>
-        <p className='text-text text-center px-4'>Aquí podrás ver todos los proyectos en los que he participado.</p>
-
-        </div>
-        <CameraViewfinder />
+          <div className="flex flex-col items-center absolute top-[50%] left-[50%] w-full px-6 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
+            <motion.h1
+              initial={{ opacity: 0, scale: 1.25, y: 20, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="font-heading text-text text-5xl mb-6"
+            >
+              Proyectos
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              className="text-text text-center px-4"
+            >
+              Aquí podrás ver todos los proyectos en los que he participado.
+            </motion.p>
+          </div>
+          <CameraViewfinder />
         </div>    
-        <section className="mx-auto pb-12 px-6 md:px-12">
+        <section className="mx-auto pb-12 px-6 md:px-12 overflow-x-hidden">
             {projects.map((project, index) => (
-                <motion.section 
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.1 }}
-                    transition={{ duration: 0.8, delay: index * 0.1 }}
-                    id={project.title.toLowerCase()} key={project.id} className="py-12 border-t-2 px-0 border-primary max-w-full "
+                <RevealOnScroll
+                    as="section"
+                    distance={36}
+                    duration={650}
+                    threshold={0.12}
+                    id={project.title.toLowerCase()}
+                    key={project.id}
+                    className="py-12 border-t-2 px-0 border-primary max-w-full"
                 >
-                    
-                    <ProjectSlider project={project} onImageClick={openModal} />
-                    
-                    
-                    
-                </motion.section>
+                    <ProjectSlider project={project} index={index} onImageClick={openModal} />
+                </RevealOnScroll>
             ))}
         </section>
         

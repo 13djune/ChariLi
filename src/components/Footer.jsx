@@ -1,7 +1,7 @@
-
 import { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
 import WorkLink from './WorkLink';
+import RevealOnScroll from './RevealOnScroll';
 
 import { ASSETS } from '../constants/assets';
 
@@ -31,27 +31,29 @@ export default function Footer() {
   ];
 
   
-  // Auto cycle images on mobile
+  // Auto-cycle contact preview on mobile
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
     if (!isMobile) return;
 
     let index = 0;
     const interval = setInterval(() => {
-      // Cycle through 1 to 5 based on links array length
       index = (index % links.length) + 1;
       setHoveredKey(index.toString());
-    }, 2500); // change image every 2.5 seconds
+    }, 2500);
 
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const hoveredImage = links.find(link => link.key === hoveredKey)?.image;
 
   return (
-    <footer id="contacto" className="bg-background pt-8 z-0 relative">
+    <footer id="contacto" className="bg-background pt-8 z-0 relative overflow-hidden">
       {hoveredImage && (
         <img
+          loading="lazy"
+          decoding="async"
           src={hoveredImage}
           alt="hover"
           className="absolute inset-0 w-full h-full object-cover opacity-70 z-40 pointer-events-none mix-blend-multiply dark:mix-blend-screen transition-opacity duration-300"
@@ -74,17 +76,35 @@ export default function Footer() {
       </div>
 
       {/* Seccion Contacto */}
-      <div className="flex flex-col items-center relative z-50 pb-16 sm:pb-24 max-w-7xl mx-auto px-6">
-        <p className="text-text text-sm sm:text-base text-center uppercase py-4 max-w-2xl font-body">
+      <RevealOnScroll
+        distance={32}
+        duration={650}
+        threshold={0.15}
+        className="flex flex-col items-center relative z-50 pb-16 sm:pb-24 max-w-7xl mx-auto px-6"
+      >
+        <RevealOnScroll
+          as="p"
+          delay={40}
+          distance={20}
+          className="text-text text-sm sm:text-base text-center uppercase py-4 max-w-2xl font-body"
+        >
           Si tienes una <strong>idea rondando la cabeza</strong>, no la dejes escapar. <strong>Escríbeme</strong> y veamos qué puede salir de ahí.
-        </p>
-        <h2 className="text-text text-3xl sm:text-5xl font-heading text-center my-8 max-w-3xl uppercase tracking-wider">
+        </RevealOnScroll>
+        <RevealOnScroll
+          as="h2"
+          delay={120}
+          distance={26}
+          className="text-text text-3xl sm:text-5xl font-heading text-center my-8 max-w-3xl uppercase tracking-wider"
+        >
           ¿Nos ponemos en contacto?
-        </h2>
+        </RevealOnScroll>
         <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-5 sm:gap-10 my-8 w-full">
-          {links.map(({ href, label, key }) => (
-            <div
+          {links.map(({ href, label, key }, idx) => (
+            <RevealOnScroll
               key={key}
+              delay={180 + idx * 60}
+              distance={22}
+              duration={550}
               onMouseEnter={() => setHoveredKey(key)}
               onMouseLeave={() => setHoveredKey(null)}
               onTouchStart={() => setHoveredKey(key)}
@@ -94,10 +114,10 @@ export default function Footer() {
               className="text-text text-lg sm:text-xl"
             >
               <WorkLink href={href}>{label}</WorkLink>
-            </div>
+            </RevealOnScroll>
           ))}
         </div>
-      </div>
+      </RevealOnScroll>
 
             {/* Footer base sin Lava */}
       <div className="relative w-full py-16 flex flex-col items-center justify-center">

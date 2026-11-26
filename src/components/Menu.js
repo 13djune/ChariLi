@@ -68,6 +68,8 @@ export default function Menu() {
           {hoveredProject && (
             <div className="w-32 h-28 p-1">
               <img
+                loading="lazy"
+                decoding="async"
                 src={hoveredProject.image}
                 alt={hoveredProject.name}
                 className="w-40 h-40 object-cover object-left rounded-xl"
