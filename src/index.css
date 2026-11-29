@@ -304,11 +304,20 @@ a:not([href]), button:disabled {
   justify-start items-center text-center
   bg-background p-6 sm:p-8 gap-4
   rounded-2xl border-2 border-text
-  shadow-md transition-colors duration-300 hover:shadow-xl focus-within:shadow-xl
+  shadow-md transition-all duration-500 ease-out hover:shadow-xl focus-within:shadow-xl
   hover:bg-primary focus-within:bg-primary
   focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background
   text-black-500
-  dark:text-text;
+  dark:text-text
+  animate-card-fade-in;
+}
+
+.card.reveal-on-scroll:not(.is-revealed) {
+  animation-play-state: paused;
+}
+
+.card.reveal-on-scroll.is-revealed {
+  animation-play-state: running;
 }
 
 

@@ -292,7 +292,6 @@ export default function ProjectSlider({ project, index = 0, onImageClick }) {
                   >
                     <div className="relative">
                       <img
-                        loading="lazy"
                         decoding="async"
                         src={media.src}
                         alt={`${project.title} ${i + 1}`}
@@ -302,23 +301,23 @@ export default function ProjectSlider({ project, index = 0, onImageClick }) {
                         draggable={false}
                       />
                       <div
-                        className={`absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent transition-opacity duration-300 pointer-events-none ${
-                          isDraggingState ? 'opacity-0' : 'opacity-0 group-hover:opacity-100'
+                        className={`absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent transition-opacity duration-300 pointer-events-none ${
+                          isDraggingState ? 'opacity-0' : 'opacity-60 group-hover:opacity-100'
                         }`}
                       />
                       <span
                         aria-hidden="true"
-                        className={`absolute bottom-3 right-3 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/25 backdrop-invert backdrop-contrast-150 backdrop-blur-[2px] border-2 border-white ring-2 ring-[#040316] shadow-[0_4px_14px_rgba(0,0,0,0.65)] transition-all duration-300 pointer-events-none ${
+                        className={`absolute bottom-3 right-3 inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#040316] text-[#FFCC00] border-2 border-[#FFCC00] ring-2 ring-[#040316] shadow-[0_4px_16px_rgba(0,0,0,0.85)] transition-all duration-300 pointer-events-none ${
                           isDraggingState
-                            ? 'opacity-0 scale-75'
-                            : 'opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0'
+                            ? 'opacity-70 scale-95'
+                            : 'opacity-100 group-hover:bg-[#FFCC00] group-hover:text-[#040316] group-hover:border-[#040316] group-hover:ring-[#FFCC00] group-hover:scale-105 group-focus-visible:bg-[#FFCC00] group-focus-visible:text-[#040316] group-focus-visible:border-[#040316] group-focus-visible:ring-[#FFCC00] group-focus-visible:scale-105'
                         }`}
                       >
                         <Icon
                           icon="material-symbols:open-in-full-rounded"
                           width="20"
                           height="20"
-                          className="text-white mix-blend-difference drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]"
+                          className="text-current shrink-0"
                         />
                       </span>
                     </div>

@@ -303,7 +303,7 @@ export default function About() {
               aria-hidden={!isLomographyHovered}
               className="absolute inset-0 flex justify-center items-center pointer-events-none z-50"
             >
-              <motion.img loading="lazy" decoding="async"
+              <motion.img decoding="async"
                  className="pointer-events-none absolute shadow-2xl w-24 sm:w-32 md:w-40 lg:w-48 rounded-xl"
                  alt="Portada de Lomography seleccionada como Foto de la semana"
                  src={ASSETS.Lomo1}
@@ -317,7 +317,7 @@ export default function About() {
                  }}
                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
               />
-              <motion.img loading="lazy" decoding="async"
+              <motion.img decoding="async"
                  className="pointer-events-none absolute shadow-2xl w-24 sm:w-32 md:w-40 lg:w-48 rounded-xl"
                  alt="Portada central de Lomography seleccionada como Foto del día"
                  src={ASSETS.Lomo3}
@@ -331,7 +331,7 @@ export default function About() {
                  }}
                  transition={{ type: "spring", stiffness: 300, damping: 25, delay: isLomographyHovered ? 0.05 : 0 }}
               />
-              <motion.img loading="lazy" decoding="async"
+              <motion.img decoding="async"
                  className="pointer-events-none absolute shadow-2xl w-24 sm:w-32 md:w-40 lg:w-48 rounded-xl"
                  alt="Portada de Lomography seleccionada como Foto del mes"
                  src={ASSETS.Lomo2}

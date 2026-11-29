@@ -76,7 +76,7 @@ const GalleryItem = ({ img, idx, setSelectedIndex }) => {
         <img 
           src={img.src} 
           alt={img.title} 
-          loading="lazy"
+          loading={idx < 12 ? 'eager' : 'lazy'}
           decoding="async"
           className="w-full h-full object-cover rounded-xl shadow-md pointer-events-none select-none"
         />

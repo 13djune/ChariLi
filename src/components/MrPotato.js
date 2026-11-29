@@ -110,7 +110,6 @@ export default function MrPotato({ image, container }) {
   return (
     <img
       ref={ballRef}
-      loading="lazy"
       decoding="async"
       src={image}
       alt=""

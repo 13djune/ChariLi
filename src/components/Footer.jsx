@@ -31,8 +31,13 @@ export default function Footer() {
   ];
 
   
-  // Auto-cycle contact preview on mobile
+  // Preload contact hover images in memory and auto-cycle on mobile
   useEffect(() => {
+    links.forEach((l) => {
+      const preload = new Image();
+      preload.src = l.image;
+    });
+
     const isMobile = window.innerWidth < 768;
     if (!isMobile) return;
 
@@ -52,10 +57,9 @@ export default function Footer() {
     <footer id="contacto" className="bg-background pt-8 z-0 relative overflow-hidden">
       {hoveredImage && (
         <img
-          loading="lazy"
-          decoding="async"
           src={hoveredImage}
           alt="hover"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover opacity-70 z-40 pointer-events-none mix-blend-multiply dark:mix-blend-screen transition-opacity duration-300"
         />
       )}

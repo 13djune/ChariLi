@@ -72,6 +72,15 @@ module.exports = {
         },
         accent: 'var(--accent-color)',
       },
+      keyframes: {
+        cardFadeIn: {
+          '0%': { opacity: '0', transform: 'translate3d(0, 18px, 0) scale(0.985)' },
+          '100%': { opacity: '1', transform: 'translate3d(0, 0, 0) scale(1)' },
+        },
+      },
+      animation: {
+        'card-fade-in': 'cardFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both',
+      },
     },
   },
   plugins: [],
