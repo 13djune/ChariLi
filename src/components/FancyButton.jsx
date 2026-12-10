@@ -83,7 +83,7 @@ export default function FancyButton({ label = 'Get GSAP', icon, onClick }) {
       type="button"
       onClick={onClick}
       ref={buttonRef}
-      className="relative inline-flex items-center justify-center gap-2.5 px-6 py-3 text-base font-semibold bg-background text-text border-2 border-text hover:border-text hover:text-black-500 dark:hover:text-text-inverse rounded-full overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95 transition-all duration-300 cursor-pointer leading-none whitespace-nowrap"
+      className="relative inline-flex items-center justify-center gap-2.5 px-6 py-3 text-base font-semibold bg-background text-[#111111] dark:text-[#FFFFFF] border-2 border-[#111111] dark:border-[#FFE600] hover:border-[#000000] hover:text-[#000000] active:bg-[#111111] active:text-[#FFFFFF] dark:active:bg-[#FFFFFF] dark:active:text-[#000000] rounded-full overflow-hidden group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:focus-visible:outline-[#FFE600] active:scale-95 transition-all duration-300 cursor-pointer leading-none whitespace-nowrap"
     >
       <span
         ref={flairRef}

@@ -246,3 +246,45 @@ export const ASSETS = {
     '/img/GALLERY/Negative0-40-40(1).webp'
   ],
 };
+
+ASSETS.GALLERY_SM = ASSETS.GALLERY.map((src) =>
+  src.replace('/img/GALLERY/', '/img/GALLERY/sm/')
+);
+
+ASSETS.GALLERY_THUMBS = ASSETS.GALLERY.map((src) =>
+  src.replace('/img/GALLERY/', '/img/GALLERY/thumbs/')
+);
+
+ASSETS.PROJECT_SM = Object.fromEntries(
+  Object.entries(ASSETS.PROJECTS).map(([key, list]) => [
+    key,
+    list.map((src) => src.replace('/img/', '/img/sm/')),
+  ])
+);
+
+ASSETS.PROJECT_THUMBS = Object.fromEntries(
+  Object.entries(ASSETS.PROJECTS).map(([key, list]) => [
+    key,
+    list.map((src) => src.replace('/img/', '/img/thumbs/')),
+  ])
+);
+
+export const getHeroSrcSet = () =>
+  '/img/HERO-640w.webp 640w, /img/HERO-1024w.webp 1024w, /img/HERO.webp 1600w';
+
+export const getXariSrcSet = () =>
+  '/img/xari-400w.webp 400w, /img/xari-720w.webp 720w, /img/xari.webp 1080w';
+
+export const getLomoSrcSet = (src) => {
+  if (!src) return undefined;
+  const small = src.replace('.webp', '-240w.webp');
+  return `${small} 240w, ${src} 440w`;
+};
+
+export const getContactSrcSet = (src) => {
+  if (!src) return undefined;
+  const small = src.replace('.webp', '-600w.webp');
+  return `${small} 600w, ${src} 1080w`;
+};
+
+

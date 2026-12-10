@@ -6,112 +6,137 @@
   src: url('./assets/fonts/NeueHaasDisplay-Black.woff2') format('woff2');
   font-weight: black;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'HaasGroteskBlackItalic';
   src: url('./assets/fonts/NeueHaasDisplay-BlackItalic.woff2') format('woff2');
   font-weight: black;
   font-style: italic;
+  font-display: swap;
 }
 @font-face {
   font-family: 'HaasGroteskBold';
   src: url('./assets/fonts/NeueHaasDisplay-Bold.woff2') format('woff2');
   font-weight: bold;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'HaasGroteskBoldItalic';
   src: url('./assets/fonts/NeueHaasDisplay-BoldItalic.woff2') format('woff2');
   font-weight: bold;
   font-style: italic;
+  font-display: swap;
 }
 @font-face {
   font-family: 'HaasGroteskLightItalic';
   src: url('./assets/fonts/NeueHaasDisplay-LightItalic.woff2') format('woff2');
   font-weight: light;
   font-style: italic;
+  font-display: swap;
 }
 @font-face {
   font-family: 'HaasGroteskMedium';
   src: url('./assets/fonts/NeueHaasDisplay-Mediu.woff2') format('woff2');
   font-weight: medium;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'HaasGroteskMediumItalic';
   src: url('./assets/fonts/NeueHaasDisplay-MediumItalic.woff2') format('woff2');
   font-weight: medium;
   font-style: italic;
+  font-display: swap;
 }
 @font-face {
   font-family: 'HaasGroteskBook';
   src: url('./assets/fonts/NeueHaasDisplay-Roman.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'HaasGroteskBookItalic';
   src: url('./assets/fonts/NeueHaasDisplay-RomanItalic.woff2') format('woff2');
   font-weight: normal;
   font-style: italic;
+  font-display: swap;
 }
 @font-face {
   font-family: 'HaasGroteskThin';
   src: url('./assets/fonts/NeueHaasDisplay-Thin.woff2') format('woff2');
   font-weight: thin;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'Nunito';
   src: url('./assets/fonts/Nunito-Regular.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'NunitoItalic';
   src: url('./assets/fonts/Nunito-Italic.woff2') format('woff2');
   font-weight: normal;
   font-style: italic;
+  font-display: swap;
 }
 @font-face {
   font-family: 'NunitoSemiBold';
   src: url('./assets/fonts/Nunito-SemiBold.woff2') format('woff2');
   font-weight: semibold;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'NunitoBold';
   src: url('./assets/fonts/Nunito-Bold.woff2') format('woff2');
   font-weight: bold;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'AncizarItalic';
   src: url('./assets/fonts/AncizarSans-ThinItalic.woff2') format('woff2');
   font-weight: normal;
   font-style: italic;
+  font-display: swap;
 }
 @font-face {
   font-family: 'Graffiti';
   src: url('./assets/fonts/GraffitiHappyMoodRegular.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: 'Teletext';
   src: url('./assets/fonts/EuropeanTeletextNuevo.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 
 :root {
   --primary-color: #FFCC00;
+  --primary-rgb: 255 204 0;
+  --accent-aaa: #5C4200;
   --secondary-color: #dddbff;
-  --text-color: #040316;
-  --text-inverse-color: #fbfbfe;
+  --text-color: #111111;
+  --text-rgb: 17 17 17;
+  --text-muted: #33333D;
+  --text-inverse-color: #FFFFFF;
+  --text-inverse-rgb: 255 255 255;
   --bg-color: #fbfbfe;
-  --accent-color: #130bf4;
+  --bg-rgb: 251 251 254;
+  --accent-color: #0D06B8;
+  --accent-rgb: 13 6 184;
+  --focus-ring: #111111;
 /* bombilla */
   --on: 0;
   --bg: hsl(calc(200 - (var(--on) * 160)), calc((20 + (var(--on) * 50)) * 1%), calc((20 + (var(--on) * 60)) * 1%));
@@ -123,15 +148,27 @@
 }
 
 .dark {
-  --primary-color: #FED636;
+  --primary-color: #FFE600;
+  --primary-rgb: 255 230 0;
+  --accent-aaa: #FFE600;
   --secondary-color: #020024;
-  --text-color: #eae9fc;
-  --text-inverse-color: #010104;
+  --text-color: #FFFFFF;
+  --text-rgb: 255 255 255;
+  --text-muted: #E5E5E5;
+  --text-inverse-color: #000000;
+  --text-inverse-rgb: 0 0 0;
   --bg-color: #010104;
-  --accent-color: #130bf4;
+  --bg-rgb: 1 1 4;
+  --accent-color: #FFE600;
+  --accent-rgb: 255 230 0;
+  --focus-ring: #FFE600;
 }
 
 
+
+html, body {
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
@@ -153,6 +190,11 @@ h1,h2,h3{
 p{
  @apply
  font-body
+}
+p strong {
+  @apply
+  font-bodyBold
+  text-text
 }
 .primarybutton{
   @apply
@@ -243,16 +285,16 @@ a:not([href]), button:disabled {
   opacity: 0.8;
 }
 
-/* Focus and Active States */
+/* Focus and Active States (WCAG AAA) */
 .work-link:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--primary-color), 0 0 0 4px var(--bg-color);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
   border-radius: 4px;
 }
 
 .work-link:active {
-  transform: scale(0.95);
-  color: var(--primary-color);
+  transform: scale(0.96);
+  color: var(--accent-aaa);
 }
 
 /* Text Element */
@@ -291,33 +333,29 @@ a:not([href]), button:disabled {
 
 .work-link:active .work-link-underline {
   transform: scaleX(1);
-  background-color: var(--primary-color);
+  background-color: var(--accent-aaa);
 }
 
 .card {
   @apply
   flex flex-col
-  w-full max-w-[380px]
-  sm:w-[calc(50%-1.5rem)] sm:max-w-[350px]
-  lg:w-[calc(33.333%-1.5rem)] lg:max-w-[340px]
-  min-h-[420px] h-auto
+  w-full h-full
+  min-h-[440px]
   justify-start items-center text-center
-  bg-background p-6 sm:p-8 gap-4
-  rounded-2xl border-2 border-text
-  shadow-md transition-all duration-500 ease-out hover:shadow-xl focus-within:shadow-xl
-  hover:bg-primary focus-within:bg-primary
-  focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background
-  text-black-500
-  dark:text-text
-  animate-card-fade-in;
+  bg-background p-7 sm:p-8 gap-5
+  rounded-[12px] border border-[#111111] dark:border-[#E5E5E5]
+  text-text
+  transition-[transform,box-shadow,border-color] duration-200 ease-out;
 }
 
-.card.reveal-on-scroll:not(.is-revealed) {
-  animation-play-state: paused;
+.card:hover {
+  border-color: var(--accent-aaa);
+  box-shadow: 7px 8px 0 var(--primary-color), 7px 8px 0 1px var(--text-color);
 }
 
-.card.reveal-on-scroll.is-revealed {
-  animation-play-state: running;
+.card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 
@@ -345,21 +383,17 @@ a:not([href]), button:disabled {
 .pill {
   @apply
   inline-block
-  px-3 py-1
-  text-sm font-medium
+  px-4 py-2
+  text-sm font-medium leading-snug
   rounded-full
-  border-2
-  border-primary
-  text-text
-  transition-colors
-  duration-300
-  group-hover:bg-primary group-focus-within:bg-primary
-  group-hover:text-text group-focus-within:text-text
-  group-hover:border-text group-focus-within:border-text
-  dark:group-hover:text-text-inverse dark:group-focus-within:text-text-inverse
-  dark:group-hover:border-text-inverse dark:group-focus-within:border-text-inverse
-  dark:text-text
-  font-bodySemiBold
+  border
+  border-[#5C4200] dark:border-[#FFE600]
+  bg-transparent
+  text-[#111111] dark:text-[#FFFFFF]
+  transition-[transform,background-color,color,border-color]
+  duration-200
+  hover:bg-primary hover:text-[#000000] hover:border-[#111111]
+  font-bodySemiBold;
 }
 
 .swiper-slide {
@@ -455,7 +489,8 @@ a:not([href]), button:disabled {
 
 .marquee-content {
   display: inline-flex;
-  animation: marquee-scroll 20s linear infinite;
+  animation: marquee-scroll 30s linear infinite;
+  will-change: transform;
 }
 
 /* realistic-switch.css */
@@ -694,16 +729,18 @@ input:checked ~ .overlay {
 
 .nav-button:hover {
   background-color: var(--primary-color);
-  color: #040316;
-  border-color: #040316;
+  color: #000000;
+  border-color: #000000;
 }
 
 .nav-button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--primary-color), 0 0 0 4px var(--bg-color);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .nav-button:active {
+  background-color: var(--text-color);
+  color: var(--text-inverse-color);
   transform: translateY(-50%) scale(0.95);
 }
 
@@ -840,10 +877,10 @@ input:checked ~ .overlay {
   border-radius: 8px;
 }
 
-/* Responsive typography system for cards */
+/* Responsive typography system for cards (min 15px-16px readable copy) */
 .card p {
-  font-size: clamp(0.875rem, 1.1vw + 0.55rem, 1.05rem);
-  line-height: 1.6;
+  font-size: clamp(0.95rem, 0.35vw + 0.88rem, 1.05rem);
+  line-height: 1.65;
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -941,11 +978,15 @@ input:checked ~ .overlay {
 .bubble-menu .logo-bubble:not(.is-home):hover,
 .bubble-menu .logo-bubble:not(.is-home):focus-visible {
   background: var(--primary-color) !important;
-  color: #040316 !important;
-  border-color: #040316;
+  color: #000000 !important;
+  border-color: #000000;
   transform: translateY(-2px) scale(1.03);
   box-shadow: 0 5px 0 var(--text-color), 0 8px 20px rgba(0, 0, 0, 0.18);
-  outline: none;
+}
+
+.bubble-menu .logo-bubble:not(.is-home):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .bubble-menu .logo-bubble:not(.is-home):active {
@@ -966,11 +1007,15 @@ input:checked ~ .overlay {
 .scroll-to-top-btn:hover,
 .scroll-to-top-btn:focus-visible {
   background: var(--primary-color) !important;
-  color: #040316 !important;
-  border-color: #040316 !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
   transform: translateY(-2px) scale(1.05) !important;
   box-shadow: 0 5px 0 var(--text-color), 0 8px 20px rgba(0, 0, 0, 0.18) !important;
-  outline: none;
+}
+
+.scroll-to-top-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .scroll-to-top-btn:active {
@@ -987,10 +1032,14 @@ input:checked ~ .overlay {
 .bubble-menu .toggle-bubble:hover,
 .bubble-menu .toggle-bubble:focus-visible {
   background: var(--primary-color) !important;
-  border-color: #040316;
+  border-color: #000000;
   transform: translateY(-2px) scale(1.05);
   box-shadow: 0 5px 0 var(--text-color), 0 8px 20px rgba(0, 0, 0, 0.18);
-  outline: none;
+}
+
+.bubble-menu .toggle-bubble:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .bubble-menu .toggle-bubble:active {
@@ -1169,10 +1218,14 @@ input:checked ~ .overlay {
 .bubble-menu-items .pill-link:focus-visible {
   background: var(--hover-bg) !important;
   color: var(--hover-color) !important;
-  border-color: #040316;
+  border-color: #000000;
   transform: translateY(-3px) scale(1.03);
   box-shadow: 0 6px 0 var(--text-color), 0 10px 24px rgba(0, 0, 0, 0.2);
-  outline: none;
+}
+
+.bubble-menu-items .pill-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .bubble-menu-items .pill-link:active {
@@ -1213,3 +1266,190 @@ input:checked ~ .overlay {
     min-height: 68px;
   }
 }
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--text-color) 10%, var(--bg-color));
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--text-color) 12%, transparent) 45%,
+    color-mix(in srgb, var(--primary-color) 18%, transparent) 55%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ==========================================================================
+   EDITORIAL ARCHIVE / SCRAPBOOK / TICKET / STAMP UTILITIES
+   (Strictly uses existing theme variables: --bg-color, --text-color, --primary-color)
+   ========================================================================== */
+
+.archival-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+/* Tactile Paper Elevation & Subtle Scrapbook Lift (no edge-flicker rotation glitch) */
+.scrapbook-card-left,
+.scrapbook-card-center,
+.scrapbook-card-right {
+  box-shadow: 5px 6px 0 color-mix(in srgb, var(--text-color) 85%, transparent);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+.scrapbook-card-left {
+  transform: rotate(-0.75deg);
+}
+
+.scrapbook-card-center {
+  transform: rotate(0.45deg);
+}
+
+.scrapbook-card-right {
+  transform: rotate(-0.65deg);
+}
+
+.scrapbook-card-left:hover,
+.scrapbook-card-center:hover,
+.scrapbook-card-right:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+@media (max-width: 767px) {
+  .scrapbook-card-left,
+  .scrapbook-card-center,
+  .scrapbook-card-right {
+    transform: rotate(0deg);
+  }
+}
+
+/* Clean Archival Sheet & Stamp Frame (zero defective notch pseudo-elements) */
+.stamp-frame {
+  position: relative;
+  background-color: var(--bg-color);
+  border: 1px solid var(--text-color);
+  border-radius: 12px;
+  box-shadow: 5px 6px 0 var(--text-color);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stamp-frame:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 8px 9px 0 var(--primary-color), 8px 9px 0 1px var(--text-color);
+}
+
+.stamp-badge {
+  position: relative;
+  background-color: var(--primary-color);
+  color: #000000;
+  border: 1.5px dashed #000000;
+  outline: 3px solid var(--primary-color);
+  box-shadow: 2px 3px 0 var(--text-color);
+}
+
+/* Notebook / Archival Binder Sheet (Perforated Left Margin) */
+.archival-binder-sheet {
+  position: relative;
+  background-color: var(--bg-color);
+  border: 1px solid var(--text-color);
+  border-radius: 12px;
+  box-shadow: 5px 6px 0 color-mix(in srgb, var(--text-color) 24%, transparent);
+}
+
+.archival-binder-holes {
+  background-image: radial-gradient(
+    circle,
+    var(--text-color) 4px,
+    transparent 4.5px
+  );
+  background-size: 100% 28px;
+  background-position: center 10px;
+  background-repeat: repeat-y;
+}
+
+/* Translucent Masking Tape Corners */
+.tape-strip {
+  position: absolute;
+  width: 66px;
+  height: 20px;
+  background-color: color-mix(in srgb, var(--primary-color) 70%, var(--bg-color));
+  border-left: 1.5px dashed color-mix(in srgb, var(--text-color) 50%, transparent);
+  border-right: 1.5px dashed color-mix(in srgb, var(--text-color) 50%, transparent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  opacity: 0.92;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.tape-tl {
+  top: -6px;
+  left: -14px;
+  transform: rotate(-32deg);
+}
+
+.tape-tr {
+  top: -6px;
+  right: -14px;
+  transform: rotate(30deg);
+}
+
+.tape-top-center {
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+
+/* 35mm Filmstrip Individual Moving Sprocket Hole (compact, day & night ready) */
+.filmstrip-hole {
+  display: inline-block;
+  width: 10px;
+  height: 6px;
+  border-radius: 2px;
+  background-color: #fbfbfe;
+  border: 1px solid rgba(17, 17, 17, 0.35);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.16);
+}
+
+.dark .filmstrip-hole {
+  background-color: #010104;
+  border-color: #4A4A5E;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Editorial Zine Checkerboard Strip */
+.checkerboard-strip {
+  height: 16px;
+  width: 100%;
+  background-image:
+    linear-gradient(45deg, var(--text-color) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--text-color) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--text-color) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--text-color) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  opacity: 0.9;
+}
+
+

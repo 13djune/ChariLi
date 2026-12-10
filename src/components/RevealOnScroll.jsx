@@ -16,6 +16,7 @@ export default function RevealOnScroll({
 }) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [hasSettled, setHasSettled] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
@@ -23,6 +24,7 @@ export default function RevealOnScroll({
 
     if (typeof IntersectionObserver === 'undefined') {
       setIsVisible(true);
+      setHasSettled(true);
       return;
     }
 
@@ -33,6 +35,7 @@ export default function RevealOnScroll({
           if (once) observer.unobserve(node);
         } else if (!once) {
           setIsVisible(false);
+          setHasSettled(false);
         }
       },
       { threshold, rootMargin }
@@ -44,6 +47,15 @@ export default function RevealOnScroll({
       observer.disconnect();
     };
   }, [threshold, rootMargin, once]);
+
+  // Clear inline reveal transform/delay once entrance finishes so CSS hover/focus transitions never glitch or stall
+  useEffect(() => {
+    if (!isVisible) return;
+    const timer = setTimeout(() => {
+      setHasSettled(true);
+    }, delay + duration + 40);
+    return () => clearTimeout(timer);
+  }, [isVisible, delay, duration]);
 
   const getInitialTransform = () => {
     switch (direction) {
@@ -59,16 +71,18 @@ export default function RevealOnScroll({
     }
   };
 
-  const combinedStyle = {
-    ...style,
-    opacity: isVisible ? 1 : 0,
-    transform: isVisible ? 'translate3d(0, 0, 0) scale(1)' : getInitialTransform(),
-    transitionProperty: 'opacity, transform, background-color, color, border-color, box-shadow',
-    transitionDuration: `${duration}ms`,
-    transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-    transitionDelay: `${delay}ms`,
-    willChange: 'opacity, transform',
-  };
+  const combinedStyle = hasSettled
+    ? { ...style }
+    : {
+        ...style,
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translate3d(0, 0, 0) scale(1)' : getInitialTransform(),
+        transitionProperty: 'opacity, transform',
+        transitionDuration: `${duration}ms`,
+        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        transitionDelay: `${delay}ms`,
+        willChange: 'opacity, transform',
+      };
 
   return (
     <Component

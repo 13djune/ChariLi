@@ -63,14 +63,14 @@ module.exports = {
           300: '#A21919',
         },
 
-        // 🎯 Aquí está la magia: con funciones CSS
-        primary: 'var(--primary-color)',
-        background: 'var(--bg-color)',
+        // 🎯 Aquí está la magia: con funciones CSS y soporte de opacidad
+        primary: 'rgb(var(--primary-rgb) / <alpha-value>)',
+        background: 'rgb(var(--bg-rgb) / <alpha-value>)',
         text: {
-          DEFAULT: 'var(--text-color)',
-          inverse: 'var(--text-inverse-color)',
+          DEFAULT: 'rgb(var(--text-rgb) / <alpha-value>)',
+          inverse: 'rgb(var(--text-inverse-rgb) / <alpha-value>)',
         },
-        accent: 'var(--accent-color)',
+        accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
       },
       keyframes: {
         cardFadeIn: {

@@ -175,9 +175,21 @@ export default function BubbleMenu({
       setTimeout(() => {
         const el = document.getElementById(targetId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }, 220);
+    } else if (item.href.includes('#')) {
+      const [path, hashId] = item.href.split('#');
+      if (location.pathname === (path || '/')) {
+        setTimeout(() => {
+          const el = document.getElementById(hashId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 220);
+      } else {
+        navigate(item.href);
+      }
     } else {
       navigate(item.href);
     }

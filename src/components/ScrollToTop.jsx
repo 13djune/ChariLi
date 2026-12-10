@@ -4,12 +4,26 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
 
 export default function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const tryScroll = (attempts = 0) => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (attempts < 10) {
+          setTimeout(() => tryScroll(attempts + 1), 80);
+        }
+      };
+      const timer = setTimeout(() => tryScroll(0), 60);
+      return () => clearTimeout(timer);
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   useEffect(() => {
     const handleScroll = () => {

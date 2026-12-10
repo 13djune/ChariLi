@@ -16,22 +16,27 @@ export default function MrPotato({ image, container }) {
     const ball = ballRef.current;
     const boundsEl = container.current;
     if (!ball || !boundsEl) return;
-  
+
+    let draggable = null;
+    let bounceRafId = null;
+    let unmounted = false;
+
     const handleLoad = () => {
-      const rect = boundsEl.getBoundingClientRect();
+      if (unmounted || !container.current || !ballRef.current) return;
+      const rect = container.current.getBoundingClientRect();
       radiusRef.current = ball.offsetWidth / 2;
       propsRef.current = gsap.getProperty(ball);
       trackerRef.current = InertiaPlugin.track(ball, 'x,y')[0];
-  
+
       gsap.set(ball, {
         xPercent: -50,
         yPercent: -50,
         x: rect.width / 2,
         y: rect.height / 2,
       });
-  
-      const draggable = Draggable.create(ball, {
-        bounds: boundsEl,
+
+      draggable = Draggable.create(ball, {
+        bounds: container.current,
         inertia: true,
         onPress() {
           gsap.killTweensOf(ball);
@@ -39,8 +44,9 @@ export default function MrPotato({ image, container }) {
         },
         onDragEnd: () => animateBounce(),
       })[0];
-  
+
       function animateBounce(x = '+=0', y = '+=0', vx = 'auto', vy = 'auto') {
+        if (unmounted || !ballRef.current) return;
         gsap.fromTo(
           ball,
           { x, y },
@@ -51,13 +57,19 @@ export default function MrPotato({ image, container }) {
           }
         );
       }
-  
+
       function checkBounds() {
+        if (unmounted || !container.current || !ballRef.current) {
+          gsap.killTweensOf(ball);
+          return;
+        }
         const get = propsRef.current;
         const tracker = trackerRef.current;
+        if (!get || !tracker) return;
+
         const bounds = container.current.getBoundingClientRect();
         const ballRect = ball.getBoundingClientRect();
-  
+
         let x = get('x');
         let y = get('y');
         let vx = tracker.get('x');
@@ -65,7 +77,7 @@ export default function MrPotato({ image, container }) {
         let newX = x;
         let newY = y;
         let hit = false;
-  
+
         if (ballRect.right > bounds.right) {
           newX -= ballRect.right - bounds.right;
           vx *= friction;
@@ -86,25 +98,28 @@ export default function MrPotato({ image, container }) {
           vy *= friction;
           hit = true;
         }
-  
+
         if (hit) {
-          // If velocity is too low, just stop the tween to prevent infinite micro-bounces
           if (Math.abs(vx) < 1 && Math.abs(vy) < 1) {
-             gsap.killTweensOf(ball);
-             return;
+            gsap.killTweensOf(ball);
+            return;
           }
-          // Prevent synchronous infinite recursion by scheduling the next bounce
-          requestAnimationFrame(() => {
-             animateBounce(newX, newY, vx, vy);
+          bounceRafId = requestAnimationFrame(() => {
+            animateBounce(newX, newY, vx, vy);
           });
         }
       }
-  
-      return () => draggable.kill();
     };
-  
-    // Espera al frame siguiente para asegurar que layout esté listo
-    requestAnimationFrame(handleLoad);
+
+    const loadRafId = requestAnimationFrame(handleLoad);
+
+    return () => {
+      unmounted = true;
+      cancelAnimationFrame(loadRafId);
+      if (bounceRafId !== null) cancelAnimationFrame(bounceRafId);
+      gsap.killTweensOf(ball);
+      if (draggable) draggable.kill();
+    };
   }, [container, friction]);
   
   return (
