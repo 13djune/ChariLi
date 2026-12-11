@@ -11,7 +11,7 @@ import {
 import { FOOTER_LINKS, MARQUEE_ICONS, getContactSrcSet } from '../data/portfolio';
 import { useLanguage } from '../context/LanguageContext';
 
-const SPROCKETS_PER_FRAME = [0, 1, 2];
+const SPROCKETS_PER_FRAME = [0, 1, 2, 3];
 
 export default function Footer() {
   const { lang, t } = useLanguage();
@@ -69,32 +69,32 @@ export default function Footer() {
         ))}
       </div>
 
-      {/* Compact decorative 35mm filmstrip marquee (light archival strip in Day Mode, cinema dark in Night Mode, non-interactive, never pauses on hover) */}
+      {/* Authentic slim 35mm filmstrip marquee (archival light stock in Day Mode, cinema dark acetate in Night Mode, non-interactive, never pauses on hover) */}
       <div
         aria-hidden="true"
-        className="relative z-50 mb-10 border-y border-[#111111]/75 dark:border-[#FFE600]/75 bg-[#F2F1EA] dark:bg-[#0A0A10] select-none pointer-events-none"
+        className="filmstrip-band relative z-50 mb-8 select-none pointer-events-none"
       >
         <div className="marquee">
           <div className="marquee-content items-stretch">
             {repeatedIcons.map((iconName, i) => (
               <div
                 key={`${iconName}-${i}`}
-                className="filmstrip-cell relative inline-flex flex-col justify-between shrink-0 w-[84px] sm:w-[96px] border-r border-[#111111]/15 dark:border-[#2F2F3E]"
+                className="filmstrip-cell relative inline-flex flex-col justify-between shrink-0 w-[96px] sm:w-[112px] px-1.5 py-[5px]"
               >
-                {/* Top moving 35mm sprocket rail */}
-                <div className="filmstrip-rail flex items-center justify-around px-2 py-1 bg-[#E5E3D8] dark:bg-[#050508] border-b border-[#111111]/15 dark:border-[#242430]">
+                {/* Top 35mm sprocket perforations */}
+                <div className="flex items-center justify-between px-1 mb-[4px]">
                   {SPROCKETS_PER_FRAME.map((hole) => (
                     <span key={`top-${hole}`} className="filmstrip-hole" />
                   ))}
                 </div>
 
-                {/* Compact center film frame */}
-                <div className="flex items-center justify-center py-2.5 sm:py-3 px-2 bg-[#fbfbfe] dark:bg-[#12121A] text-[#111111] dark:text-[#FFE600]">
-                  <Icon icon={iconName} className="text-xl sm:text-2xl" />
+                {/* Recessed 35mm exposure frame gate with generous breathing room */}
+                <div className="filmstrip-gate flex items-center justify-center h-[38px] sm:h-[42px] mx-0.5 rounded-[3px] text-[#111111] dark:text-[#FFE600]">
+                  <Icon icon={iconName} className="text-[18px] sm:text-[20px] opacity-95" />
                 </div>
 
-                {/* Bottom moving 35mm sprocket rail */}
-                <div className="filmstrip-rail flex items-center justify-around px-2 py-1 bg-[#E5E3D8] dark:bg-[#050508] border-t border-[#111111]/15 dark:border-[#242430]">
+                {/* Bottom 35mm sprocket perforations */}
+                <div className="flex items-center justify-between px-1 mt-[4px]">
                   {SPROCKETS_PER_FRAME.map((hole) => (
                     <span key={`bot-${hole}`} className="filmstrip-hole" />
                   ))}
