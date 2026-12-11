@@ -2,72 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 @font-face {
-  font-family: 'HaasGroteskBlack';
-  src: url('./assets/fonts/NeueHaasDisplay-Black.woff2') format('woff2');
-  font-weight: black;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'HaasGroteskBlackItalic';
-  src: url('./assets/fonts/NeueHaasDisplay-BlackItalic.woff2') format('woff2');
-  font-weight: black;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
   font-family: 'HaasGroteskBold';
   src: url('./assets/fonts/NeueHaasDisplay-Bold.woff2') format('woff2');
   font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'HaasGroteskBoldItalic';
-  src: url('./assets/fonts/NeueHaasDisplay-BoldItalic.woff2') format('woff2');
-  font-weight: bold;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'HaasGroteskLightItalic';
-  src: url('./assets/fonts/NeueHaasDisplay-LightItalic.woff2') format('woff2');
-  font-weight: light;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'HaasGroteskMedium';
-  src: url('./assets/fonts/NeueHaasDisplay-Mediu.woff2') format('woff2');
-  font-weight: medium;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'HaasGroteskMediumItalic';
-  src: url('./assets/fonts/NeueHaasDisplay-MediumItalic.woff2') format('woff2');
-  font-weight: medium;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'HaasGroteskBook';
-  src: url('./assets/fonts/NeueHaasDisplay-Roman.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'HaasGroteskBookItalic';
-  src: url('./assets/fonts/NeueHaasDisplay-RomanItalic.woff2') format('woff2');
-  font-weight: normal;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'HaasGroteskThin';
-  src: url('./assets/fonts/NeueHaasDisplay-Thin.woff2') format('woff2');
-  font-weight: thin;
   font-style: normal;
   font-display: swap;
 }
@@ -88,7 +25,7 @@
 @font-face {
   font-family: 'NunitoSemiBold';
   src: url('./assets/fonts/Nunito-SemiBold.woff2') format('woff2');
-  font-weight: semibold;
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -100,22 +37,8 @@
   font-display: swap;
 }
 @font-face {
-  font-family: 'AncizarItalic';
-  src: url('./assets/fonts/AncizarSans-ThinItalic.woff2') format('woff2');
-  font-weight: normal;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
   font-family: 'Graffiti';
   src: url('./assets/fonts/GraffitiHappyMoodRegular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Teletext';
-  src: url('./assets/fonts/EuropeanTeletextNuevo.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -172,87 +95,22 @@ html, body {
 
 body {
   margin: 0;
+  background: var(--bg-color);
+  transition: background 0.3s ease;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+h1, h2, h3 {
+  @apply font-heading;
 }
-h1,h2,h3{
-  @apply
-  font-heading
-}
-p{
- @apply
- font-body
+p {
+  @apply font-body;
 }
 p strong {
-  @apply
-  font-bodyBold
-  text-text
-}
-.primarybutton{
-  @apply
-  inline-flex
-  items-center
-  justify-center
-  gap-2
-  bg-background
-  text-text
-  hover:text-black-500
-  hover:bg-primary 
-  px-5
-  py-2.5
-  rounded-full
-  border-2
-  border-transparent
-  hover:border-text
-  leading-none
-  text-center
-  whitespace-nowrap
-  transition-all
-  duration-300
-  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background
-  active:scale-95
-  cursor-pointer
-  dark:hover:text-text-inverse;
-}
-/* styles.css o components.css */
-.animationbutton {
-  @apply
-    inline-flex
-    items-center
-    justify-center
-    gap-2
-    bg-background
-    text-text
-    hover:text-accent 
-    hover:bg-primary 
-    px-5
-    py-2.5
-    rounded-full
-    leading-none
-    text-center
-    whitespace-nowrap
-    transition-all
-    duration-300
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background
-    active:scale-95
-    cursor-pointer
-    dark:hover:text-text-inverse;
-}
-
-.interactive-link {
-  @apply
-    relative inline-block transition-all duration-300
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background
-    rounded-sm active:scale-95 active:text-primary
-    cursor-pointer;
+  @apply font-bodyBold text-text;
 }
 
 /* Guarantee cursor default for non-interactive elements */
@@ -362,6 +220,7 @@ a:not([href]), button:disabled {
 .toggle-scene {
   overflow: visible;
   display: block;
+  position: relative;
 }
 
 .toggle-scene__cord {
@@ -369,7 +228,6 @@ a:not([href]), button:disabled {
   cursor: move;
   display: none;
 }
-
 
 .toggle-scene__cord-end {
   stroke: var(--cord);
@@ -380,6 +238,37 @@ a:not([href]), button:disabled {
   stroke-width: 6;
   stroke: var(--cord);
 }
+
+.bulb__cap {
+  fill: var(--cap);
+}
+
+.bulb__cap-shine {
+  fill: var(--shine);
+}
+
+.bulb__cap-outline {
+  stroke: var(--stroke);
+}
+
+.bulb__filament {
+  stroke: var(--filament);
+}
+
+.bulb__bulb {
+  stroke: var(--stroke);
+  fill: rgba(255, 204, 0, calc(0.1 + 0.4 * var(--on)));
+}
+
+.bulb__shine {
+  stroke: var(--shine);
+}
+
+.bulb__flash {
+  stroke: hsl(45, 80%, 80%);
+  display: none;
+}
+
 .pill {
   @apply
   inline-block
@@ -395,42 +284,6 @@ a:not([href]), button:disabled {
   hover:bg-primary hover:text-[#000000] hover:border-[#111111]
   font-bodySemiBold;
 }
-
-.swiper-slide {
-  transition: transform 0.3s ease;
-}
-.swiper-slide:hover {
-  transform: scale(1.03);
-
-}
-
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  display: grid;
-  place-items: center;
-  z-index: 1000;
-}
-
-.modal-content {
-  background: #111;
-  padding: 20px;
-  border-radius: 12px;
-  max-width: 90vw;
-  max-height: 90vh;
-  overflow: auto;
-  color: white;
-  text-align: center;
-}
-
-.modal-content img {
-  max-width: 100%;
-  max-height: 70vh;
-  border-radius: 8px;
-  margin-bottom: 10px;
-}
-
 
 .marquee-scroll-wrapper {
   overflow-x: hidden;
@@ -459,18 +312,6 @@ a:not([href]), button:disabled {
 .marquee-item video {
   display: block;
   pointer-events: none;
-}
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 25s linear infinite;
 }
 
 @keyframes marquee-scroll {
@@ -641,29 +482,6 @@ input:checked ~ .overlay {
   background-color: #fffcf3;
 }
 
-.orb-container {
-  position: relative;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.9); 
-  display: flex;
-  align-items: center; 
-  justify-content: center;
-}
-
 /* Lightbox Modal Styles */
 .modal-backdrop-lightbox {
   position: fixed;
@@ -776,64 +594,6 @@ input:checked ~ .overlay {
   pointer-events: auto;
 }
 
-.lava-blob {
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  animation-iteration-count: infinite;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.lava-blob-1 {
-  animation-name: blob-anim-1;
-  animation-duration: 25s;
-}
-
-.lava-blob-2 {
-  animation-name: blob-anim-2;
-  animation-duration: 20s;
-  animation-direction: alternate-reverse;
-}
-
-.lava-blob-3 {
-  animation-name: blob-anim-3;
-  animation-duration: 22s;
-  animation-direction: alternate;
-}
-
-.lava-blob-4 {
-  animation-name: blob-anim-4;
-  animation-duration: 28s;
-}
-
-@keyframes blob-anim-1 {
-  0% { transform: translate(-50%, -50%) scale(1) translate(100px, 0px) rotate(0deg); }
-  33% { transform: translate(-50%, -50%) scale(1.2) translate(-50px, 80px) rotate(120deg); }
-  66% { transform: translate(-50%, -50%) scale(0.8) translate(-100px, -50px) rotate(240deg); }
-  100% { transform: translate(-50%, -50%) scale(1) translate(100px, 0px) rotate(360deg); }
-}
-
-@keyframes blob-anim-2 {
-  0% { transform: translate(-50%, -50%) scale(0.9) translate(-120px, 50px) rotate(0deg); }
-  33% { transform: translate(-50%, -50%) scale(1.1) translate(80px, -70px) rotate(120deg); }
-  66% { transform: translate(-50%, -50%) scale(1) translate(40px, 100px) rotate(240deg); }
-  100% { transform: translate(-50%, -50%) scale(0.9) translate(-120px, 50px) rotate(360deg); }
-}
-
-@keyframes blob-anim-3 {
-  0% { transform: translate(-50%, -50%) scale(1.1) translate(50px, -120px) rotate(0deg); }
-  33% { transform: translate(-50%, -50%) scale(0.8) translate(-100px, -20px) rotate(120deg); }
-  66% { transform: translate(-50%, -50%) scale(1.2) translate(80px, 80px) rotate(240deg); }
-  100% { transform: translate(-50%, -50%) scale(1.1) translate(50px, -120px) rotate(360deg); }
-}
-
-@keyframes blob-anim-4 {
-  0% { transform: translate(-50%, -50%) scale(1) translate(-80px, -80px) rotate(0deg); }
-  33% { transform: translate(-50%, -50%) scale(1.3) translate(60px, 20px) rotate(120deg); }
-  66% { transform: translate(-50%, -50%) scale(0.9) translate(120px, -60px) rotate(240deg); }
-  100% { transform: translate(-50%, -50%) scale(1) translate(-80px, -80px) rotate(360deg); }
-}
-
 .custom-scrollbar::-webkit-scrollbar {
   width: 8px;
 }
@@ -846,35 +606,6 @@ input:checked ~ .overlay {
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
-}
-
-
-.mwg_effect000 .medias {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
-  gap: 8px;
-  padding: 40px 20px;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-@media (min-width: 768px) {
-  .mwg_effect000 .medias {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: 10px;
-  }
-}
-
-.mwg_effect000 .media {
-  aspect-ratio: 1 / 1;
-  width: 100%;
-}
-
-.mwg_effect000 .media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
 }
 
 /* Responsive typography system for cards (min 15px-16px readable copy) */

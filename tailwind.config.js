@@ -1,24 +1,15 @@
-const plugin = require('tailwindcss/plugin')
-
 module.exports = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
-        heading: ['"HaasGroteskBold"', 'sans-serif'], // usa Futura si está disponible
+        heading: ['"HaasGroteskBold"', 'sans-serif'],
         body: ['"Nunito"', 'sans-serif'],
         bodyItalic: ['"NunitoItalic"', 'sans-serif'],
         bodySemiBold: ['"NunitoSemiBold"', 'sans-serif'],
         bodyBold: ['"NunitoBold"', 'sans-serif'],
-        AncizarItalic: ['"AncizarItalic"', 'sans-serif'],
         Graffiti: ['"Graffiti"', 'sans-serif'],
-        Teletext: ['"Teletext"', 'sans-serif'],
       },
       colors: {
         yellow: {

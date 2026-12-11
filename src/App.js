@@ -1,4 +1,3 @@
-import './App.css';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Header from './components/Header';
@@ -7,6 +6,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
 import Footer from './components/Footer';
+import Preloader from './components/Preloader';
 import { LanguageProvider } from './context/LanguageContext';
 
 function AnimatedRoutes() {
@@ -35,6 +35,7 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <LanguageProvider>
+      <Preloader />
       <Router>
         <ScrollToTop />
         <main className="bg-background min-h-screen overflow-x-clip">

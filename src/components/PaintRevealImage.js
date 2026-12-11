@@ -1,5 +1,5 @@
 import { useRef, useEffect, forwardRef, useImperativeHandle, useCallback } from 'react';
-import { ASSETS, getHeroSrcSet } from '../constants/assets';
+import { ASSETS, getHeroSrcSet } from '../data/portfolio';
 
 const PaintRevealHero = forwardRef(function PaintRevealHero(
   { onFirstInteract, onRevealChange },

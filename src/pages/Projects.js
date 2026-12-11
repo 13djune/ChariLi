@@ -5,7 +5,7 @@ import ProjectCardSkeleton from '../components/ProjectCardSkeleton';
 import { BarcodeTag, PaperclipSvg } from '../components/ArchivalAccents';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
-import { ASSETS } from '../constants/assets';
+import { PROJECT_CATEGORY_IDS, getProjectsData } from '../data/portfolio';
 import CameraViewfinder from '../components/CameraViewfinder';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -230,38 +230,6 @@ const VideoPlayerModal = ({ project, onClose, t }) => {
   );
 };
 
-// Helper to pair full-res WebP with responsive 400w / 720w / 1400w WebP srcSet
-const buildProjectMedia = (key) => {
-  const fullList = ASSETS.PROJECTS[key] || [];
-  const thumbList = ASSETS.PROJECT_THUMBS?.[key] || [];
-  const smList = ASSETS.PROJECT_SM?.[key] || [];
-  return fullList.map((src, i) => {
-    const sm = smList[i] || thumbList[i] || src;
-    const thumb = thumbList[i] || src;
-    return {
-      type: 'image',
-      src,
-      sm,
-      thumb,
-      srcSet: `${sm} 400w, ${thumb} 720w`,
-      fullSrcSet: `${sm} 400w, ${thumb} 720w, ${src} 1400w`,
-    };
-  });
-};
-
-const MEDIA_MAP = {
-  Gazpachuelo: buildProjectMedia('Gazpachuelo'),
-  DURA: buildProjectMedia('DURA'),
-  Locurote: buildProjectMedia('Locurote'),
-  Quimica: buildProjectMedia('Química-Averzzo + DeKé Magazine'),
-  NaveOliva: buildProjectMedia('Nave Oliva'),
-  LaCorriente: buildProjectMedia('LA CORRIENTE (Making Of)'),
-  FunkedUp: buildProjectMedia('Funked Up'),
-  RandallBoggs: buildProjectMedia('Randall Boggs'),
-};
-
-const PROJECT_CATEGORY_IDS = ['all', 'photo', 'film', 'creative', 'bts', 'production'];
-
 export default function Proyectos() {
   const { lang, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('all');
@@ -297,178 +265,7 @@ export default function Proyectos() {
     [t]
   );
 
-  const projects = useMemo(
-    () => [
-      {
-        id: 1,
-        title: 'Gazpachuelo',
-        year: 2023,
-        format: t('Cortometraje de ficción', 'Narrative short film'),
-        role: t('Dirección, Dirección Creativa y Producción', 'Directing, Creative Direction & Production'),
-        mention: t(
-          'Mejor Corto Festival ADN 2023 · Selección Oficial FICG',
-          'Best Short Film Festival ADN 2023 · Official Selection FICG'
-        ),
-        categories: ['film', 'creative', 'production'],
-        description:
-          lang === 'en'
-            ? [
-                'A young woman from Málaga tries to cook her <strong>very first gazpachuelo</strong> in her <strong>student apartment</strong>, but her lack of experience and stubbornness keep her from even whisking the mayonnaise.',
-                'Winner of <strong>Best Short Film at Festival ADN 2023</strong> and screened at the <strong>Guadalajara International Film Festival</strong> (FICG, Mexico).',
-              ]
-            : [
-                'Una joven malagueña intenta cocinar su <strong>primer gazpachuelo</strong> en su <strong>piso de estudiantes</strong>, pero su poca experiencia y su terquedad hacen que ni siquiera consiga montar la mayonesa.',
-                'Premio a <strong>Mejor Corto en Festival ADN 2023</strong> y proyectado en el <strong>Festival Internacional de Cine en Guadalajara</strong> (FICG, MEXICO).',
-              ],
-        media: MEDIA_MAP.Gazpachuelo,
-        disciplines:
-          lang === 'en'
-            ? ['Director', 'Creative Direction', 'Audiovisual Production']
-            : ['Directora', 'Dirección Creativa', 'Producción audiovisual'],
-        link: 'https://www.youtube.com/watch?v=KA-7mkDLY28',
-      },
-      {
-        id: 2,
-        title: 'DURA',
-        year: 2023,
-        format: t('Videoclip · Rakky Ripper', 'Music video · Rakky Ripper'),
-        role: t('Operación de cámara y Dirección Creativa', 'Camera Operation & Creative Direction'),
-        mention: t('Rodaje en movimiento en interior de vehículo', 'In-motion shoot inside a moving vehicle'),
-        categories: ['film', 'creative', 'production'],
-        description:
-          lang === 'en'
-            ? 'Filming inside a <strong>moving car</strong> for <strong>Rakky Ripper</strong>’s music video <strong>"DURA"</strong>.'
-            : 'Grabando en <strong>un coche en movimiento</strong> para <strong>Rakky Ripper</strong> en el videoclip <strong>"DURA"</strong>.',
-        media: MEDIA_MAP.DURA,
-        disciplines:
-          lang === 'en'
-            ? ['Camera Operation', 'Creative Direction']
-            : ['Operación de cámara', 'Dirección Creativa'],
-        link: 'https://www.youtube.com/watch?v=ifsAMA9N4Mg',
-      },
-      {
-        id: 3,
-        title: 'Locurote',
-        year: 2023,
-        format: t('Videoclip · Daniel Arias', 'Music video · Daniel Arias'),
-        role: t('Operación de cámara, Sonido directo y Foto fija', 'Camera Op, Location Sound & Stills'),
-        mention: null,
-        categories: ['film', 'photo', 'production'],
-        description:
-          lang === 'en'
-            ? '<strong>Music video</strong> for <strong>Daniel Arias</strong>.'
-            : '<strong>Videoclip</strong> de <strong>Daniel Arias</strong>.',
-        media: MEDIA_MAP.Locurote,
-        disciplines:
-          lang === 'en'
-            ? ['Camera Operation', 'Sound Recording', 'Still Photography']
-            : ['Operación de cámara', 'Grabación de sonido', 'Fotografía fija'],
-        link: 'https://www.youtube.com/watch?v=LLGJI6fENJA',
-      },
-      {
-        id: 4,
-        title: 'Química-Averzzo + DeKé Magazine',
-        year: 2023,
-        format: t('Foto fija 35mm (película caducada)', '35mm still photography (expired film)'),
-        role: t('Fotografía fija y Dirección Creativa', 'Still Photography & Creative Direction'),
-        mention: t('Portada en DeKé Magazine', 'Cover feature in DeKé Magazine'),
-        categories: ['photo', 'creative'],
-        description:
-          lang === 'en'
-            ? [
-                '<strong>Promotional still photography</strong> for <strong>Averzzo</strong>’s "Química" music video, shot on <strong>expired 35mm film</strong>.',
-                '<strong>Cover feature</strong> of "<strong>DeKé Magazine</strong>".',
-              ]
-            : [
-                '<strong>Foto fija promocional</strong> para el videoclip "Química" de <strong>Averzzo</strong> en formato <strong>35mm</strong> con <strong>película caducada</strong>.',
-                '<strong>Portada</strong> de la revista "<strong>DeKé Magazine</strong>".',
-              ],
-        media: MEDIA_MAP.Quimica,
-        disciplines:
-          lang === 'en'
-            ? ['Still Photography', 'Creative Direction']
-            : ['Fotografía fija', 'Dirección Creativa'],
-        link: 'https://www.youtube.com/watch?v=Wr7C414tpU8',
-      },
-      {
-        id: 5,
-        title: 'Nave Oliva',
-        year: 2025,
-        format: t('Documental fotográfico · Espacio creativo', 'Photo documentary · Creative space'),
-        role: t('Fotografía fija y BTS', 'Still Photography & BTS'),
-        mention: 'Lucero, Madrid',
-        categories: ['photo', 'bts'],
-        description:
-          lang === 'en'
-            ? 'Nave Oliva is a <strong>workshop and creative space</strong> in <strong>Lucero, Madrid</strong>. Conceived as an <strong>artists’ playground</strong> focused on design, <strong>art direction</strong>, and fabrication, it serves as a hub for the local creative community.'
-            : 'Nave Oliva es un <strong>taller y espacio creativo</strong> en <strong>Lucero, Madrid</strong>. Se presenta como un <strong>"playground" para artistas</strong>, enfocado en el diseño, la <strong>dirección de arte</strong> y la fabricación, sirviendo como punto de encuentro y trabajo para la comunidad artística.',
-        media: MEDIA_MAP.NaveOliva,
-        disciplines:
-          lang === 'en'
-            ? ['Photography', 'Still Photography', 'BTS']
-            : ['Fotografía', 'Fotografía fija', 'BTS'],
-        link: 'https://www.instagram.com/naveoliva/?hl=en',
-      },
-      {
-        id: 7,
-        title: 'LA CORRIENTE (Making Of)',
-        year: 2022,
-        format: t('Making Of en Mini DV · Marta Sango & Rakky Ripper', 'Mini DV Making Of · Marta Sango & Rakky Ripper'),
-        role: t('Grabación, Edición de vídeo y Fotos BTS', 'Filming, Video Editing & BTS Photos'),
-        mention: t('Capturado en cinta Mini DV', 'Shot on Mini DV tape'),
-        categories: ['film', 'bts', 'photo'],
-        description:
-          lang === 'en'
-            ? '<strong>Filming and editing</strong> for the <strong>BTS</strong> of <strong>Marta Sango & Rakky Ripper</strong>’s music video on <strong>Mini DV</strong>, plus BTS still photography.'
-            : '<strong>Grabación y edición</strong> para el <strong>BTS</strong> del videoclip de <strong>Marta Sango y Rakky Ripper</strong> en <strong>Mini DV</strong>. Fotos BTS.',
-        media: MEDIA_MAP.LaCorriente,
-        disciplines:
-          lang === 'en'
-            ? ['Video Editing', 'Filming', 'BTS', 'Post-Production', 'Still Photography']
-            : ['Edición de vídeo', 'Grabación de vídeo', 'BTS', 'Postproducción', 'Fotografía fija'],
-        link: 'https://www.youtube.com/watch?v=rbM2dwoCa6k',
-      },
-      {
-        id: 9,
-        title: 'Funked Up',
-        year: 2022,
-        format: t('Videoclip 35mm · Sandra Iris', '35mm music video · Sandra Iris'),
-        role: t('Dirección artística, Foto fija y BTS', 'Art Direction, Still Photography & BTS'),
-        mention: t('Fotografía fija en 35mm en 3 sets', '35mm on-set still photography across 3 sets'),
-        categories: ['photo', 'creative', 'bts'],
-        description:
-          lang === 'en'
-            ? 'Music video for <strong>Sandra Iris</strong>. On-set <strong>35mm still photography</strong> across <strong>three locations</strong>.'
-            : 'Videoclip para <strong>Sandra Iris</strong>. <strong>Fotografía fija del set en 35mm</strong> en <strong>tres localizaciones/sets</strong>.',
-        media: MEDIA_MAP.FunkedUp,
-        disciplines:
-          lang === 'en'
-            ? ['Art Direction', 'Still Photography', 'BTS']
-            : ['Dirección artística', 'Fotografía fija', 'BTS'],
-        link: 'https://www.youtube.com/watch?v=jTVdulBDvhE',
-      },
-      {
-        id: 10,
-        title: 'Randall Boggs',
-        year: 2022,
-        format: t('Videoclip · Daniel Arias', 'Music video · Daniel Arias'),
-        role: t('Fotografía fija y promocional', 'Still & Promotional Photography'),
-        mention: null,
-        categories: ['photo', 'film'],
-        description:
-          lang === 'en'
-            ? '<strong>Still and promotional photography</strong> for the music video <strong>"Randall Boggs"</strong> by <strong>Daniel Arias</strong>.'
-            : '<strong>Fotografía fija y promocional</strong> para el videoclip <strong>"Randall Boggs"</strong> de <strong>Daniel Arias</strong>.',
-        media: MEDIA_MAP.RandallBoggs,
-        disciplines:
-          lang === 'en'
-            ? ['Photography', 'Still Photography']
-            : ['Fotografía', 'Fotografía fija'],
-        link: 'https://www.youtube.com/watch?v=vw2QzYA7Huk',
-      },
-    ],
-    [lang, t]
-  );
+  const projects = useMemo(() => getProjectsData(lang, t), [lang, t]);
 
   useEffect(() => {
     setIsCardsLoading(true);

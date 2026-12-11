@@ -8,35 +8,8 @@ import {
   PaperclipSvg,
   PostageStampBadge,
 } from './ArchivalAccents';
-import { ASSETS, getContactSrcSet } from '../constants/assets';
+import { FOOTER_LINKS, MARQUEE_ICONS, getContactSrcSet } from '../data/portfolio';
 import { useLanguage } from '../context/LanguageContext';
-
-const FOOTER_LINKS = [
-  { href: 'https://www.instagram.com/sevenupfresquito/', label: '@sevenupfresquito', image: ASSETS.Sevenup, key: '1' },
-  { href: 'https://www.instagram.com/quesoenpolvo/', label: '@quesoenpolvo', image: ASSETS.Queso, key: '2' },
-  { href: 'https://www.lomography.com/homes/charili/photos?order=trending', label: 'Lomography', image: ASSETS.Lomography, key: '3' },
-  { href: 'https://www.linkedin.com/in/charili/', label: 'LinkedIn', image: ASSETS.Linkedin, key: '4' },
-  { href: 'mailto:charidelafreedom@gmail.com', label: 'Email', image: ASSETS.Email, key: '5' },
-];
-
-const MARQUEE_ICONS = [
-  'material-symbols:photo-camera-outline-rounded',
-  'material-symbols:movie-edit-outline-rounded',
-  'material-symbols:theaters-rounded',
-  'material-symbols:camera-outline-rounded',
-  'material-symbols:mic-outline-rounded',
-  'material-symbols:star-shine-outline-rounded',
-  'material-symbols:photo-filter-rounded',
-  'material-symbols:gallery-thumbnail-outline-rounded',
-  'material-symbols:draw-abstract-outline',
-  'material-symbols:wb-incandescent-outline-rounded',
-  'material-symbols:dirty-lens-outline-rounded',
-  'material-symbols:music-cast-rounded',
-  'material-symbols:blur-on',
-  'material-symbols:speed-camera-outline-rounded',
-  'material-symbols:radio-outline-rounded',
-  'material-symbols:extension-outline',
-];
 
 const SPROCKETS_PER_FRAME = [0, 1, 2];
 

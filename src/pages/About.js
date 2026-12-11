@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react';
 import FancyButton from '../components/FancyButton';
 import MrPotato from '../components/MrPotato';
-import { ASSETS, getXariSrcSet, getLomoSrcSet } from '../constants/assets';
+import { ASSETS, getAboutSkills, getXariSrcSet, getLomoSrcSet } from '../data/portfolio';
 import { motion } from 'framer-motion';
 import React, { useMemo, useRef, useState } from 'react';
 import WorkLink from '../components/WorkLink';
@@ -162,43 +162,7 @@ export default function About() {
     [lang, t]
   );
 
-  const skills = useMemo(
-    () =>
-      lang === 'en'
-        ? [
-            'Directing',
-            'Production',
-            '35mm & Digital Photo',
-            'Still Photography',
-            'Camera Operation',
-            'Location Sound',
-            'BTS / Making Of',
-            'Art Direction',
-            'Creative Direction',
-            'Video Editing',
-            'Post-Production',
-            'Content Creation',
-            'Social Media',
-            'Screenwriting',
-          ]
-        : [
-            'Dirección',
-            'Producción',
-            'Fotografía 35mm & Digital',
-            'Foto fija',
-            'Operación de cámara',
-            'Sonido directo',
-            'BTS / Making Of',
-            'Dirección de arte',
-            'Dirección creativa',
-            'Edición de vídeo',
-            'Postproducción',
-            'Creación de contenido',
-            'Social Media',
-            'Guion',
-          ],
-    [lang]
-  );
+  const skills = useMemo(() => getAboutSkills(lang), [lang]);
 
   const handleMouseEnter = () => setIsLomographyHovered(true);
   const handleMouseLeave = () => setIsLomographyHovered(false);
